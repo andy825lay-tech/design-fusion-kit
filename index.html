@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星群設計系統 — Tailwind CSS System</title>
+  <style>
+    :root {
+      --neuro-purple: #5E5CE6;
+      --lavender: #BFBEFF;
+      --surface-dark: #0A0A0F;
+      --surface-base: #12121A;
+      --surface-card: #1A1A24;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B8B8C0;
+      --text-muted: #6E6E7A;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+    a { color: var(--lavender); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    
+    header {
+      padding: 48px 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: radial-gradient(ellipse at 50% 0%, rgba(94,92,230,0.15) 0%, transparent 60%);
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--neuro-purple), var(--lavender));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: var(--text-secondary); font-size: 1.1rem; max-width: 500px; margin: 0 auto; }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(94,92,230,0.15);
+      border: 1px solid rgba(94,92,230,0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      color: var(--lavender);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    
+    .container { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+    
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    
+    .file-card {
+      background: var(--surface-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    .file-card:hover {
+      border-color: rgba(94,92,230,0.4);
+      transform: translateY(-2px);
+    }
+    .file-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--lavender);
+      margin-bottom: 6px;
+    }
+    .file-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .file-card .path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--neuro-purple);
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+    
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .stat {
+      background: var(--surface-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--neuro-purple), #00D4FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+    
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--neuro-purple);
+      color: white;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+    .github-link:hover {
+      background: var(--lavender);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">v1.0 · 2026-03-28</span>
+    <h1><span class="gradient-text">星群設計系統</span></h1>
+    <p>Tailwind CSS Design System · 基於 NEUXA 官網實戰經驗</p>
+    <a href="https://github.com/andy825lay-tech/design-fusion-kit" class="github-link" target="_blank">
+      ◆ View on GitHub
+    </a>
+  </header>
+  
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-value">7</div>
+        <div class="stat-label">Files</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">902</div>
+        <div class="stat-label">Lines of Code</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Component Templates</div>
+      </div>
+    </div>
+    
+    <h2 class="section-title">檔案結構</h2>
+    <div class="files-grid">
+      <div class="file-card">
+        <h3>tailwind.config.js</h3>
+        <p>完整 Tailwind 配置：品牌色系、字階、間距、動畫關鍵幀</p>
+        <div class="path">config/</div>
+      </div>
+      <div class="file-card">
+        <h3>base.css</h3>
+        <p>Design Tokens（CSS Variables）+ Base Styles + 元件類別</p>
+        <div class="path">config/</div>
+      </div>
+      <div class="file-card">
+        <h3>sections.html</h3>
+        <p>6種完整區塊模板：Hero / Logo Wall / Benchmark / Features / CTA / Stats</p>
+        <div class="path">components/</div>
+      </div>
+      <div class="file-card">
+        <h3>buttons.html</h3>
+        <p>5種按鈕變體：Primary / Secondary / Ghost / Icon / Loading</p>
+        <div class="path">components/</div>
+      </div>
+      <div class="file-card">
+        <h3>cards.html</h3>
+        <p>卡片模板：Feature Card / Vision Card / Stat Item</p>
+        <div class="path">components/</div>
+      </div>
+      <div class="file-card">
+        <h3>decision-tree.md</h3>
+        <p>模板選擇決策樹：什麼類型的網站用什麼模板</p>
+        <div class="path">docs/</div>
+      </div>
+    </div>
+    
+    <h2 class="section-title">使用方式</h2>
+    <div style="background: var(--surface-card); border-radius: 12px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+      <div style="color: var(--lavender);"># 全新項目</div>
+      <div>npx create-next-app@latest my-site --tailwind</div>
+      <div style="margin-top: 12px; color: var(--lavender);"># 複製設計系統配置</div>
+      <div>cp tailwind-system/config/tailwind.config.js ./</div>
+      <div style="margin-top: 12px; color: var(--lavender);"># 複製 base.css 頂部加入你的 globals.css</div>
+      <div style="color: var(--neuro-purple);"># 然後直接複製 components/ 裡的區塊使用</div>
+    </div>
+  </div>
+  
+  <footer>
+    星群設計系統 v1.0 · 基於 NEUXA 官網（66.85 → 94分實戰經驗）<br>
+    對標：Linear · Vercel · Apple · Stripe · Mistral · Awwwards Top
+  </footer>
+</body>
+</html>
