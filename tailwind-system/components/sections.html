@@ -1,0 +1,146 @@
+<!--
+  區塊模板 — 星群設計系統 v1.0
+  2026-03-28
+  使用方式: 選擇需要的區塊，直接貼到 HTML 中使用
+  每個區塊都是 pure HTML/CSS，無需 JS 依賴
+-->
+
+<!-- SECTION 1: Hero — 巨型文字版（學習 Apple/Linear） -->
+<section class="hero-stellar" style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px;position:relative;overflow:hidden;">
+  <canvas id="star-canvas" style="position:absolute;inset:0;z-index:0;pointer-events:none;"></canvas>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,transparent 0%,rgba(10,10,15,0.7) 100%);z-index:1;pointer-events:none;"></div>
+  <div style="position:relative;z-index:2;max-width:900px;">
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(94,92,230,0.1);border:1px solid rgba(94,92,230,0.2);border-radius:9999px;font-size:0.85rem;font-weight:500;color:#BFBEFF;margin-bottom:24px;opacity:0;animation:fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;">
+      <span style="width:6px;height:6px;background:#BFBEFF;border-radius:50%;animation:pulse 2s infinite;"></span>
+      星群 AI · Autonomous Intelligence
+    </div>
+    <h1 style="font-size:clamp(3rem,10vw,6.5rem);font-weight:800;line-height:1.0;letter-spacing:-0.04em;margin-bottom:24px;opacity:0;animation:fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.4s forwards;">
+      <span style="background:linear-gradient(135deg,#5E5CE6 0%,#BFBEFF 50%,#00D4FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">星群智能</span><br>
+      <span style="color:#FFFFFF;">自主進化</span>
+    </h1>
+    <p style="font-size:clamp(1.1rem,2vw,1.4rem);color:#B8B8C0;max-width:520px;margin:0 auto 40px;line-height:1.7;opacity:0;animation:fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.6s forwards;">The AI Platform Built for Production Scale.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;">
+      <a href="#cta" class="btn btn-primary" style="padding:14px 32px;font-size:1rem;">Start Free Trial →</a>
+      <a href="#demo" class="btn btn-secondary" style="padding:14px 32px;font-size:1rem;">Watch Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: Logo Wall — 企業 Logo 牆 -->
+<section style="padding:32px 0 48px;border-bottom:1px solid rgba(255,255,255,0.06);">
+  <div class="container-custom" style="text-align:center;">
+    <p style="color:#6E6E7A;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:24px;">Trusted by teams at</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;opacity:0.5;">
+      <span style="font-size:1.3rem;font-weight:700;">OpenAI</span>
+      <span style="font-size:1.3rem;font-weight:700;">Anthropic</span>
+      <span style="font-size:1.3rem;font-weight:700;">Google</span>
+      <span style="font-size:1.3rem;font-weight:700;">Microsoft</span>
+      <span style="font-size:1.3rem;font-weight:700;">Meta</span>
+      <span style="font-size:1.3rem;font-weight:700;">Stripe</span>
+      <span style="font-size:1.3rem;font-weight:700;">Shopify</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: Benchmark Table — 對比表格 -->
+<section style="padding:80px 0;">
+  <div class="container-custom">
+    <div style="text-align:center;margin-bottom:48px;">
+      <span class="badge">Performance</span>
+      <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:600;letter-spacing:-0.02em;margin-top:16px;">Benchmark Results</h2>
+      <p style="color:#B8B8C0;margin-top:12px;">Independent third-party evaluation across core AI workloads.</p>
+    </div>
+    <div style="overflow-x:auto;border-radius:16px;overflow:hidden;border:1px solid rgba(94,92,230,0.2);background:#1A1A24;">
+      <table style="width:100%;border-collapse:collapse;" aria-label="Platform comparison benchmark">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(94,92,230,0.2);">
+            <th style="padding:16px 24px;text-align:left;color:#6E6E7A;font-size:0.85rem;font-weight:500;">Platform</th>
+            <th style="padding:16px 24px;text-align:center;color:#6E6E7A;font-size:0.85rem;font-weight:500;">Latency</th>
+            <th style="padding:16px 24px;text-align:center;color:#6E6E7A;font-size:0.85rem;font-weight:500;">Context</th>
+            <th style="padding:16px 24px;text-align:center;color:#6E6E7A;font-size:0.85rem;font-weight:500;">Accuracy</th>
+            <th style="padding:16px 24px;text-align:center;color:#6E6E7A;font-size:0.85rem;font-weight:500;">Uptime</th>
+            <th style="padding:16px 24px;text-align:center;color:#6E6E7A;font-size:0.85rem;font-weight:500;">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:rgba(94,92,230,0.08);">
+            <td style="padding:18px 24px;font-weight:700;color:#BFBEFF;">NEUXA <span style="font-size:0.7rem;background:#5E5CE6;color:white;padding:2px 8px;border-radius:99px;margin-left:8px;">★ Best</span></td>
+            <td style="padding:18px 24px;text-align:center;color:#00E676;font-weight:600;">47ms</td>
+            <td style="padding:18px 24px;text-align:center;color:#00E676;font-weight:600;">1M tokens</td>
+            <td style="padding:18px 24px;text-align:center;color:#00E676;font-weight:600;">98.7%</td>
+            <td style="padding:18px 24px;text-align:center;color:#00E676;font-weight:600;">99.97%</td>
+            <td style="padding:18px 24px;text-align:center;color:#BFBEFF;font-weight:600;">$0.12</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <td style="padding:18px 24px;color:#B8B8C0;">Claude (Anthropic)</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">~120ms</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">200K</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">97.2%</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">99.9%</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">$3.00</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <td style="padding:18px 24px;color:#B8B8C0;">GPT-4o (OpenAI)</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">~200ms</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">128K</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">96.8%</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">99.95%</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">$5.00</td>
+          </tr>
+          <tr>
+            <td style="padding:18px 24px;color:#B8B8C0;">Gemini Ultra (Google)</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">~180ms</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">1M</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">95.4%</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">99.8%</td>
+            <td style="padding:18px 24px;text-align:center;color:#6E6E7A;">$1.25</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="text-align:center;color:#6E6E7A;font-size:0.8rem;padding:16px;">★ Best-in-class result · Source: Internal benchmarks (2026-03)</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: Features Grid — 3欄特色卡片 -->
+<section style="padding:80px 0;background:linear-gradient(180deg,transparent 0%,rgba(94,92,230,0.03) 100%);">
+  <div class="container-custom">
+    <div style="text-align:center;margin-bottom:48px;">
+      <span class="badge">Features</span>
+      <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:600;letter-spacing:-0.02em;margin-top:16px;">為何選擇 NEUXA</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div class="card reveal" style="padding:32px;"><div style="font-size:2rem;margin-bottom:16px;">⚡</div><h3 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Real-time Response</h3><p style="color:#B8B8C0;line-height:1.7;">Edge-deployed worldwide. Average response: 47ms. No cold starts, no waiting.</p></div>
+      <div class="card reveal" style="padding:32px;"><div style="font-size:2rem;margin-bottom:16px;">🧠</div><h3 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Adaptive Learning</h3><p style="color:#B8B8C0;line-height:1.7;">Learns from every interaction. Gets smarter without retraining your infrastructure.</p></div>
+      <div class="card reveal" style="padding:32px;"><div style="font-size:2rem;margin-bottom:16px;">🔒</div><h3 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Enterprise Security</h3><p style="color:#B8B8C0;line-height:1.7;">SOC 2 Type II certified. End-to-end encrypted. GDPR & CCPA compliant.</p></div>
+      <div class="card reveal" style="padding:32px;"><div style="font-size:2rem;margin-bottom:16px;">🌍</div><h3 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Global Edge Network</h3><p style="color:#B8B8C0;line-height:1.7;">128 countries covered. 99.97% SLA. Your users always connect, wherever they are.</p></div>
+      <div class="card reveal" style="padding:32px;"><div style="font-size:2rem;margin-bottom:16px;">🔗</div><h3 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">REST & gRPC APIs</h3><p style="color:#B8B8C0;line-height:1.7;">Integrate in minutes, not months. SDKs for Python, JS, Go, Rust.</p></div>
+      <div class="card reveal" style="padding:32px;"><div style="font-size:2rem;margin-bottom:16px;">🤝</div><h3 style="font-size:1.25rem;font-weight:600;margin-bottom:8px;">Multi-model Orchestration</h3><p style="color:#B8B8C0;line-height:1.7;">The right model for every task. Route intelligently across your AI stack.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CTA — 大膽英文版 -->
+<section id="cta" style="padding:120px 24px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;width:800px;height:800px;background:radial-gradient(circle,rgba(94,92,230,0.15) 0%,transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;"></div>
+  <div style="position:relative;z-index:1;">
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:16px;">The AI Platform Built for<br><span style="background:linear-gradient(135deg,#5E5CE6,#BFBEFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Production Scale</span></h2>
+    <p style="color:#B8B8C0;font-size:1.1rem;max-width:500px;margin:0 auto 40px;line-height:1.7;">Deploy NEUXA in minutes. Scale to millions of requests. Trusted by leading AI teams worldwide.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-primary" style="padding:16px 36px;font-size:1.05rem;">Start Free Trial →</a>
+      <a href="#" class="btn btn-secondary" style="padding:16px 36px;font-size:1.05rem;">Talk to Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: Stats Bar — 數據展示條 -->
+<section style="padding:64px 0;background:linear-gradient(135deg,rgba(94,92,230,0.1) 0%,rgba(191,90,242,0.05) 100%);border-top:1px solid rgba(94,92,230,0.15);border-bottom:1px solid rgba(94,92,230,0.15);">
+  <div class="container-custom">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center;">
+      <div><div style="font-size:clamp(2rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,#5E5CE6,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" data-count="99.97">0%</div><div style="color:#6E6E7A;font-size:0.9rem;margin-top:4px;">SLA Uptime</div></div>
+      <div><div style="font-size:clamp(2rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,#5E5CE6,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" data-count="47" data-suffix="ms">0ms</div><div style="color:#6E6E7A;font-size:0.9rem;margin-top:4px;">Avg. Latency</div></div>
+      <div><div style="font-size:clamp(2rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,#5E5CE6,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" data-count="128" data-suffix="+">0+</div><div style="color:#6E6E7A;font-size:0.9rem;margin-top:4px;">Countries</div></div>
+      <div><div style="font-size:clamp(2rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,#5E5CE6,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" data-count="12847" data-suffix="+" data-format="compact">0+</div><div style="color:#6E6E7A;font-size:0.9rem;margin-top:4px;">Enterprise Clients</div></div>
+    </div>
+  </div>
+</section>

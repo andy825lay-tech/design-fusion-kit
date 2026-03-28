@@ -1,0 +1,251 @@
+/*
+  星群設計系統 — Tailwind CSS Base
+  基於 NEUXA 官網 v1.7 實戰經驗
+  版本: v1.0 | 日期: 2026-03-28
+*/
+
+/* === Tailwind Directives === */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Google Fonts Import === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* === CSS Custom Properties (Design Tokens) === */
+:root {
+  /* 品牌色 */
+  --neuro-purple: #5E5CE6;
+  --neuro-purple-light: rgba(94, 92, 230, 0.15);
+  --neuro-purple-dark: #3D3C9E;
+  --lavender: #BFBEFF;
+  --lavender-muted: #9898C2;
+  --active-blue: #00D4FF;
+
+  /* 語義色 */
+  --color-success: #00E676;
+  --color-warning: #FFD740;
+  --color-error: #FF5252;
+
+  /* 表面色 */
+  --surface-dark: #0A0A0F;
+  --surface-base: #12121A;
+  --color-card: #1A1A24;
+  --color-elevated: #22222E;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(94, 92, 230, 0.5);
+
+  /* 文字 */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B8B8C0;
+  --text-muted: #6E6E7A;
+
+  /* 間距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* 動效 */
+  --transition-fast: 150ms;
+  --transition: 200ms;
+  --transition-slow: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === Base Styles === */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-dark text-text-primary font-sans;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* 滾動條 */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-dark;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neuro-purple/40 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neuro-purple/60;
+  }
+
+  /* 選取文字 */
+  ::selection {
+    background: rgba(94, 92, 230, 0.3);
+    color: white;
+  }
+
+  /* Focus */
+  :focus-visible {
+    outline: 2px solid var(--neuro-purple);
+    outline-offset: 2px;
+  }
+}
+
+/* === Component Classes === */
+@layer components {
+  /* === 按鈕系統 === */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 cursor-pointer;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-neuro-purple focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark;
+  }
+  .btn-primary {
+    @apply bg-neuro-purple text-white;
+    background: linear-gradient(135deg, var(--neuro-purple) 0%, var(--lavender) 100%);
+    box-shadow: 0 0 20px rgba(94, 92, 230, 0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(94, 92, 230, 0.5);
+  }
+  .btn-secondary {
+    @apply bg-surface-elevated text-text-primary border border-surface-border;
+  }
+  .btn-secondary:hover {
+    @apply border-neuro-purple/50;
+    background: rgba(94, 92, 230, 0.08);
+  }
+
+  /* === 卡片系統 === */
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-2xl p-8;
+    transition: all 0.3s var(--ease-out);
+  }
+  .card:hover {
+    @apply border-surface-border-hover;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    transform: translateY(-4px);
+  }
+  .card-glass {
+    @apply bg-white/5 backdrop-blur-xl;
+    background: rgba(26, 26, 36, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* === 容器 === */
+  .container-custom {
+    @apply max-w-container mx-auto px-6;
+  }
+
+  /* === 漸層文字 === */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--neuro-purple) 0%, var(--lavender) 50%, var(--active-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* === Glow 效果 === */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--neuro-purple), transparent, var(--active-blue));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  /* === Reveal 動畫觸發器 === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === Marquee 滾動 === */
+  .marquee-container {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* === Badge / Tag === */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-micro uppercase tracking-widest;
+    @apply bg-neuro-purple/10 text-lavender border border-neuro-purple/20;
+  }
+}
+
+/* === Utility Classes === */
+@layer utilities {
+  /* 漸層疊加層 */
+  .overlay-dark {
+    position: relative;
+  }
+  .overlay-dark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(10, 10, 15, 0.8) 100%);
+    pointer-events: none;
+  }
+
+  /* 文字陰影 */
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(94, 92, 230, 0.5);
+  }
+
+  /* 防止選取 */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* 玻璃效果 */
+  .glass {
+    background: rgba(26, 26, 36, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* 切換過渡 */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
